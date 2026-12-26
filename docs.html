@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="dark" data-accent="graphite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководство Slotar — настройка, клавиши, саундпад, SlX, FAQ</title>
+<meta name="description" content="Подробное руководство по Slotar 2.7.3: первый запуск, ХАБ, пресеты, саундпад, SlX, автокликер, мониторинг, настройки, горячие клавиши и решение проблем.">
+<meta name="theme-color" content="#0b0c0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slotar">
+<meta property="og:title" content="Руководство Slotar — настройка, клавиши, саундпад, SlX, FAQ">
+<meta property="og:description" content="Подробное руководство по Slotar 2.7.3: первый запуск, ХАБ, пресеты, саундпад, SlX, автокликер, мониторинг, настройки, горячие клавиши и решение проблем.">
+<meta property="og:url" content="https://slotarapp.github.io/docs.html">
+<meta property="og:image" content="https://slotarapp.github.io/assets/screenshots/home.png">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="assets/app.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/app-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="index.html" aria-label="Slotar — на главную">
+      <img class="brand-mark" src="assets/app-64.png" width="28" height="28" alt="">
+      <span class="brand-name">SLOTAR</span>
+      <span class="brand-ver mono">v2.7.3</span>
+    </a>
+    <nav class="main-nav" aria-label="Разделы сайта">
+      <a href="index.html">Обзор</a>
+      <a href="features.html">Возможности</a>
+      <a href="docs.html" aria-current="page">Руководство</a>
+      <a href="download.html">Установка</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost theme-btn" type="button" data-theme-open aria-haspopup="dialog" aria-label="Оформление сайта: фон и оттенок" title="Фон и оттенок">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M8 2v12M2 8h12"/></svg><span class="theme-btn-label">Оформление</span><span class="mono theme-btn-accent" id="headerAccent"></span>
+      </button>
+      <a class="btn btn-primary" href="https://github.com/kaampoff/Slotar/releases/latest/download/SlotarSetup.exe" rel="noopener">Скачать <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M8 2v9M4 8l4 4 4-4M2 14h12"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker">Руководство</p>
+      <h1>Как разобраться в Slotar</h1>
+      <p class="lead">Одна страница для всего: первый запуск, разделы, саундпад, SlX, автокликер, настройки, горячие клавиши, файлы на диске и решение частых проблем.</p>
+    </div>
+  </section>
+
+  <div class="container docs-layout">
+    <nav class="toc" aria-label="Содержание руководства">
+      <p class="toc__title">Содержание</p>
+      <ol>
+        <li><a href="#first-start">Первый запуск</a></li>
+        <li><a href="#interface">Разделы и вкладки</a></li>
+        <li><a href="#hub">ХАБ и плитки</a></li>
+        <li><a href="#presets">Пресеты</a></li>
+        <li><a href="#soundpad-guide">Саундпад</a></li>
+        <li><a href="#slx-guide">SlX</a></li>
+        <li><a href="#autoclicker-guide">Автокликер</a></li>
+        <li><a href="#monitoring">Мониторинг</a></li>
+        <li><a href="#customization-guide">Кастомизация</a></li>
+        <li><a href="#settings">Настройки</a></li>
+        <li><a href="#hotkeys">Горячие клавиши</a></li>
+        <li><a href="#data">Файлы и папки</a></li>
+        <li><a href="#troubleshooting">Проблемы</a></li>
+        <li><a href="#updates">Обновления и бэкап</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+      </ol>
+    </nav>
+
+    <div>
+      <section class="doc-section" id="first-start">
+        <h2>1. Первый запуск</h2>
+        <p>Установите Slotar из <code>SlotarSetup.exe</code> (подробнее — на странице <a href="download.html">Установка</a>). После запуска откроется стартовый экран с шестью крупными карточками: «Приложения», «Пресеты», «ХАБ», «Мониторинг», «Кастомизация» и «Настройки». Внизу слева всегда видна надпись <code>Version 2.7.3</code>, справа — блоки «Готовые пресеты» и «Частые приложения», а в левом верхнем углу — кнопка Discord-сообщества «Сообщество — Присоединяйся к нам».</p>
+        <p>В начале работы Slotar просит права администратора — так он запускает и закрывает приложения без отдельных запросов UAC. Установленная версия уже работает с нужными правами.</p>
+        <div class="callout"><strong>Первый запуск занимает минуту:</strong> добавьте пару частых программ в ХАБ, нажмите «Приложения» → «SlX» и проверьте <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>.</div>
+      </section>
+
+      <section class="doc-section" id="interface">
+        <h2>2. Разделы и вкладки</h2>
+        <p>На стартовом экране вкладок нет. После перехода в раздел сверху появляется полоса вкладок как в браузере: каждый раздел и каждый инструмент — «Саундпад», «Автокликер», «SlX» — живёт в своей вкладке.</p>
+        <ul class="bullets">
+          <li>Вкладки переключаются кликом и закрываются крестиком.</li>
+          <li>Кнопка <code>+</code> открывает окно выбора раздела; выбранный раздел добавляется вкладкой.</li>
+          <li>Закрытие последней вкладки или кнопка <code>← Главная</code> возвращает на стартовый экран.</li>
+          <li>Заголовок окна — надпись <code>SLOTAR</code> по центру. За верхнюю панель окно перетаскивается, к верху экрана — разворачивается; двойной клик разворачивает и восстанавливает.</li>
+          <li>Справа в заголовке: шестерёнка (быстрые настройки), свернуть, развернуть, закрыть. Крестик сворачивает окно в трей.</li>
+        </ul>
+        <figure class="shot"><img src="assets/screenshots/tabs.png" alt="Вкладки Slotar: «Приложения», «Пресеты», «ХАБ», «Мониторинг», «Кастомизация»" loading="lazy" decoding="async" width="1500" height="900"><figcaption><span>Пример полосы вкладок</span><span class="num">1500 × 900</span></figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="hub">
+        <h2>3. ХАБ и плитки</h2>
+        <p><strong>ХАБ</strong> — это ваш список приложений: включить и выключить, посмотреть статус, время работы и память. Плитка работает как выключатель: первое нажатие запускает программу, повторное — закрывает.</p>
+        <ul class="bullets">
+          <li>Перетаскивайте плитки мышью; правая кнопка закрепляет плитку в начале списка. Порядок сохраняется.</li>
+          <li>Кнопка «Библиотека» (или <kbd>Ctrl</kbd> + <kbd>K</kbd>) открывает поиск установленных программ по меню «Пуск», реестру и папкам установки.</li>
+          <li>В строке «иконка — название — Добавить» нажмите «Добавить»; полный путь виден в подсказке при наведении.</li>
+          <li>Нужную программу без ярлыка добавьте вручную: поддерживаются <code>.exe</code>, <code>.bat</code>, <code>.cmd</code>, <code>.lnk</code>, <code>.ps1</code>.</li>
+          <li>В редактировании плитки есть поле «Имя процесса» — оно должно совпадать с реальным процессом (<code>Telegram.exe</code>), иначе плитка после запуска снова покажет «Включить».</li>
+          <li>Галочка «Открывать при входе в Windows» включает автозапуск приложения или сценария.</li>
+        </ul>
+        <figure class="shot"><img src="assets/screenshots/library.png" alt="Библиотека установленных программ в Slotar" loading="lazy" decoding="async" width="1320" height="840"><figcaption><span>Библиотека: поиск установленных программ</span><span class="num">1320 × 840</span></figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="presets">
+        <h2>4. Пресеты</h2>
+        <p>«Пресеты» — раздел только готовых сценариев. Сценарий — цепочка действий «включить»/«выключить» с задержками. В снимках и сборке видны примеры: «Рабочий старт», «Игровой вечер», «Быстрая уборка». Повторное нажатие кнопки «Остановить» выключает приложения, которые запустил сценарий.</p>
+        <ol class="bullets bullets--text">
+          <li><strong>Создайте сценарий</strong> и добавьте в него приложения в нужном порядке.</li>
+          <li><strong>Задайте действие</strong> — включить или выключить, и задержку после шага.</li>
+          <li><strong>Назначьте бинд</strong> в «Настройках» → «Бинды разделов и сценариев»: он работает глобально, даже когда окно свёрнуто в трей.</li>
+          <li><strong>Поставьте автозапуск</strong>, если сценарий должен стартовать при входе в Windows.</li>
+        </ol>
+        <figure class="shot"><img src="assets/screenshots/presets.png" alt="Пресеты Slotar: «Рабочий старт», «Игровой вечер», «Быстрая уборка»" loading="lazy" decoding="async" width="1320" height="840"><figcaption><span>Готовые сценарии</span><span class="num">1320 × 840</span></figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="soundpad-guide">
+        <h2>5. Саундпад</h2>
+        <p>Откройте «Приложения» → «Саундпад». Карточки звуков расположены внизу, микшер и переключатели — сверху.</p>
+        <h3>Подключение звука</h3>
+        <ol class="bullets bullets--text">
+          <li><strong>Добавьте звуки.</strong> Кнопка «Добавить звук» принимает MP3, WAV и OGG. Карточку можно переименовать и назначить ей горячую клавишу.</li>
+          <li><strong>Выберите микрофон.</strong> В списке «Физический микрофон» укажите устройство, с которого идёт голос.</li>
+          <li><strong>Включите «Саундпад в микрофон».</strong> Slotar подмешает голос и звуки в кабель VB-Cable и переключит микрофон в программах на него. В строке статуса будет «Драйвер готов: CABLE Input и CABLE Output найдены».</li>
+          <li><strong>Выберите в Discord, Telegram или игре</strong> микрофоном <em>CABLE Output</em>.</li>
+          <li><strong>Регулируйте громкость</strong> готовыми значениями в дБ: −48 — совсем тихо, 0 — исходный уровень, +42 — громко.</li>
+        </ol>
+        <h3>Кнопки «Микрофон» и «Наушники»</h3>
+        <p>Они работают независимо: «Микрофон» отправляет звук собеседникам, «Наушники» — вам. Можно слышать себя без эха собственного голоса или отправлять звук только в микрофон. При выключении переключателя возвращается исходный микрофон Windows.</p>
+        <h3>Если звук искажается</h3>
+        <ul class="bullets">
+          <li>В Discord отключите «Шумоподавление», «Эхоподавление» и «Автоматическую регулировку усиления».</li>
+          <li>Поставьте громкость микрофона на 100%.</li>
+          <li>Не слушайте себя через «Проверку микрофона» — используйте кнопку «Наушники» в Slotar.</li>
+          <li>Если слишком громко — уменьшите дБ («Звук в микрофон» или «Громкость для себя»).</li>
+        </ul>
+        <figure class="shot"><img src="assets/screenshots/soundpad.png" alt="Саундпад Slotar: карточки Chimes, Notify, Tada и микшер" loading="lazy" decoding="async" width="1320" height="840"><figcaption><span>Саундпад: карточки и микшер</span><span class="num">1320 × 840</span></figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="slx-guide">
+        <h2>6. SlX</h2>
+        <p>«Приложения» → «SlX». Работает как ShareX, но в стиле Slotar.</p>
+        <h3>Выделение и правка</h3>
+        <ol class="bullets bullets--text">
+          <li>Нажмите «Панель SlX» или <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> — экран замораживается, выберите область мышью.</li>
+          <li>Рядом с рамкой появится панель: размытие, пикселизация, текст, смайлики, круг, стрелка, ручка для рисования от руки и палитра с любым своим цветом.</li>
+          <li>Отменяйте действия кнопкой отмены; «Готово» подтверждает снимок.</li>
+          <li><kbd>Enter</kbd> или двойной клик копирует фрагмент в буфер и сохраняет в папку. <kbd>Esc</kbd> отменяет всё.</li>
+          <li>С 2.7.3 панель инструментов и подсказка всегда по центру сверху основного монитора; в мультимониторном режиме выделять область можно на любом экране.</li>
+        </ol>
+        <h3>Снимок и папка</h3>
+        <ul class="bullets">
+          <li><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> — мгновенный снимок только основного монитора без окон.</li>
+          <li>Чтобы сменить клавиши, нажмите кнопку сочетания в разделе и нажмите нужное сочетание.</li>
+          <li>Папка по умолчанию — <code>Документы\SlX</code>; поменять её — кнопкой «Выбрать папку…».</li>
+          <li>Последние снимки видны в ленте файлов.</li>
+        </ul>
+        <figure class="shot"><img src="assets/screenshots/slx-capture.png" alt="Выделение области SlX с панелью инструментов" loading="lazy" decoding="async" width="1280" height="760"><figcaption><span>Выделение области SlX</span><span class="num">1280 × 760</span></figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="autoclicker-guide">
+        <h2>7. Автокликер</h2>
+        <p>«Приложения» → «Автокликер». Настройте интервал (от 10 мс), кнопку мыши и место кликов: текущая позиция курсора или выбранная точка.</p>
+        <ul class="bullets">
+          <li>Счётчик показывает число сделанных кликов.</li>
+          <li><strong>Песочница</strong> — клики не уходят в систему, а отмечаются в области песочницы.</li>
+          <li><kbd>F6</kbd> по умолчанию запускает и останавливает автокликер; сочетание меняется в «Настройках».</li>
+          <li>Автокликер и саундпад можно держать открытыми одновременно — каждый в своей вкладке.</li>
+        </ul>
+        <figure class="shot"><img src="assets/screenshots/autoclicker.png" alt="Автокликер Slotar" loading="lazy" decoding="async" width="1320" height="840"><figcaption><span>Автокликер с песочницей</span><span class="num">1320 × 840</span></figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="monitoring">
+        <h2>8. Мониторинг</h2>
+        <p>Отдельный раздел на всю ширину окна. Что показывается:</p>
+        <ul class="bullets">
+          <li>загрузка процессора — общая и по каждому ядру;</li>
+          <li>график нагрузки CPU и памяти за последнюю минуту;</li>
+          <li>оперативная память и подкачка, время работы ПК, число процессов;</li>
+          <li>скорость сети ↓/↑ с графиком за 60 секунд;</li>
+          <li>видеокарта: модель, температура, загрузка, память и частота ядра для NVIDIA;</li>
+          <li>топ процессов по CPU и памяти;</li>
+          <li>диски и температуры CPU/GPU, если датчики доступны.</li>
+        </ul>
+        <figure class="shot"><img src="assets/screenshots/monitoring.png" alt="Раздел «Мониторинг» Slotar" loading="lazy" decoding="async" width="1320" height="840"><figcaption><span>Мониторинг</span><span class="num">1320 × 840</span></figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="customization-guide">
+        <h2>9. Кастомизация</h2>
+        <p>Раздел на всю ширину окна с вкладками «Темы» и «Интерфейс и эффекты».</p>
+        <h3>Темы</h3>
+        <ul class="bullets">
+          <li>19 встроенных тем. Тема по умолчанию — <code>Graphite Pro</code>.</li>
+          <li>9 чёрных тем с акцентами: Black Cyan, Black Violet, Black Amber, Black Lime, Black Rose, Black Gold, Black Ice, Black Crimson, Black Teal.</li>
+          <li>Конструктор темы с живым предпросмотром, импортом и экспортом JSON-файла.</li>
+          <li>Кнопка «Убрать тему» скрывает встроенную тему, «Вернуть встроенные» возвращает их. Подтверждение открывается внутри окна Slotar.</li>
+        </ul>
+        <h3>Интерфейс и эффекты</h3>
+        <ul class="bullets">
+          <li>35 анимированных фонов: пузырьки, звёзды, дождь, аврора, частицы, туманность, конфетти, лепестки, угольки, ленты, гексагоны, спираль, лучи, мозаика, топография, цветные пятна, метеорный поток и другие.</li>
+          <li>Скорость анимации 25–200%, снег, гирлянда по верхнему краю, плавные переходы.</li>
+          <li>Стиль плиток: обычные, полупрозрачные, blur-стекло; прозрачность.</li>
+          <li>Масштаб интерфейса 100–150% (применяется после перезапуска), компактный режим с уменьшенными отступами и заголовками.</li>
+        </ul>
+        <figure class="shot"><img src="assets/screenshots/themes.png" alt="Раздел «Темы» Slotar" loading="lazy" decoding="async" width="1080" height="760"><figcaption><span>Встроенные и чёрные темы</span><span class="num">1080 × 760</span></figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="settings">
+        <h2>10. Настройки</h2>
+        <p>Раздел «Настройки» занимает всю ширину окна и не ссылается на другие разделы. В нём:</p>
+        <ul class="bullets">
+          <li><strong>Язык интерфейса</strong> — русский или английский, применится после перезапуска Slotar.</li>
+          <li><strong>Разрешение и герцовка</strong> — режимы мониторов и своё разрешение «ширина × высота @ Гц». Для каждого монитора показывается модель и текущий режим.</li>
+          <li><strong>Обновления</strong> — проверка при запуске и вручную, уведомление на стартовом экране.</li>
+          <li><strong>Автозапуск с Windows</strong>.</li>
+          <li><strong>Бинды разделов и сценариев</strong> — пустое поле отключает бинд; бинд сценария работает глобально, даже при окне в трее.</li>
+          <li><strong>Резервная копия</strong> — «Сохранить резервную копию» и «Импортировать резервную копию».</li>
+          <li><strong>Диагностика</strong> — «Собрать лог».</li>
+        </ul>
+        <p>В быстрых настройках (шестерёнка в шапке или <kbd>Ctrl</kbd> + <kbd>,</kbd>) есть тема, анимации, снег, гирлянда, переходы, сворачивание в трей, мягкое закрытие, проверка обновлений и смена разрешения с герцовкой.</p>
+        <figure class="shot"><img src="assets/screenshots/settings.png" alt="Раздел «Настройки» Slotar" loading="lazy" decoding="async" width="1080" height="760"><figcaption><span>Настройки</span><span class="num">1080 × 760</span></figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="hotkeys">
+        <h2>11. Горячие клавиши</h2>
+        <p>Большинство клавиш переназначается в «Настройках». Значения по умолчанию:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Клавиши</th><th>Действие</th></tr></thead>
+            <tbody>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>1…7</kbd></td><td>переключение разделов (можно переназначить)</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>,</kbd></td><td>открыть быстрые настройки поверх интерфейса</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>новое приложение</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>поиск в приложениях</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>ХАБ → библиотека и поиск программ</td></tr>
+              <tr><td><kbd>F5</kbd></td><td>перейти в настройки и проверить обновления</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>сбросить фильтр в приложениях / закрыть диалог</td></tr>
+              <tr><td><kbd>F6</kbd></td><td>запуск/остановка автокликера (по умолчанию)</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td><td>мгновенный снимок основного монитора (SlX, по умолчанию)</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd></td><td>панель SlX (по умолчанию)</td></tr>
+              <tr><td>Любая</td><td>открытие разделов, автокликер и сценарии — через «Бинды разделов и сценариев»</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="data">
+        <h2>12. Файлы и папки</h2>
+        <p>Всё пользовательское хранится в <code>%APPDATA%\Slotar</code>. При удалении программы настройки и темы сохраняются.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Путь</th><th>Назначение</th></tr></thead>
+            <tbody>
+              <tr><td><code>config.json</code></td><td>приложения, сценарии, настройки, статистика</td></tr>
+              <tr><td><code>themes\*.json</code></td><td>ваши темы (встроенные уже в программе)</td></tr>
+              <tr><td><code>cache\library.json</code></td><td>кэш библиотеки установленных программ</td></tr>
+              <tr><td><code>logs\slotar.log</code></td><td>журнал работы</td></tr>
+              <tr><td><code>logs\slotar-errors.log</code></td><td>ошибки и отчёты о зависаниях</td></tr>
+              <tr><td><code>logs\hang-*.json</code></td><td>отчёты о зависаниях интерфейса</td></tr>
+              <tr><td><code>logs\Slotar-diagnostics-*.zip</code></td><td>архивы, собранные кнопкой «Собрать лог»</td></tr>
+              <tr><td><code>backups\</code></td><td>автоматические копии конфига перед импортом</td></tr>
+              <tr><td><code>updates\</code></td><td>временные установщики обновлений (удаляются автоматически)</td></tr>
+              <tr><td><code>Документы\SlX</code></td><td>снимки SlX; папка меняется кнопкой «Выбрать папку…»</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Программа устанавливается в <code>%LOCALAPPDATA%\Programs\Slotar</code>.</p>
+      </section>
+
+      <section class="doc-section" id="troubleshooting">
+        <h2>13. Если что-то пошло не так</h2>
+        <div class="faq">
+          <details open>
+            <summary>Плитка после запуска снова показывает «Включить»</summary>
+            <div class="faq__body"><p>Проверьте поле «Имя процесса» в редактировании плитки. Оно должно совпадать с именем реального процесса, например <code>Telegram.exe</code>, а не с именем ярлыка.</p></div>
+          </details>
+          <details>
+            <summary>Антивирус или SmartScreen предупреждают об установщике</summary>
+            <div class="faq__body"><p>Это типично для неподписанных сборок. Если файл скачан со страницы релизов Slotar, нажмите «Подробнее» → «Выполнить в любом случае».</p></div>
+          </details>
+          <details>
+            <summary>Slotar не закрывает приложение</summary>
+            <div class="faq__body"><p>Запустите Slotar от имени администратора. Установленная версия уже работает с нужными правами.</p></div>
+          </details>
+          <details>
+            <summary>Slotar завис или закрылся с ошибкой</summary>
+            <div class="faq__body"><p>Откройте «Настройки» → «Диагностика» → «Собрать лог» и приложите полученный архив к сообщению об ошибке в Discord-сообщество.</p></div>
+          </details>
+          <details>
+            <summary>Звук саундпада в Discord искажается или прерывается</summary>
+            <div class="faq__body"><p>Отключите в Discord шумоподавление, эхоподавление и автоматическую регулировку усиления, поставьте громкость микрофона на 100% и слушайте себя через кнопку «Наушники» в Slotar. Если звук слишком громкий, уменьшите значение дБ.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="doc-section" id="updates">
+        <h2>14. Обновления и резервная копия</h2>
+        <p>Slotar сам проверяет новые версии на <a href="https://github.com/kaampoff/Slotar/releases" rel="noopener">GitHub Releases</a>, скачивает установщик с проверкой SHA-256 и устанавливает его по кнопке. Плашка с кнопками «Обновить» и «Позже» появляется на стартовом экране.</p>
+        <p>Резервная копия — в «Настройках» → «Резервная копия»: в один JSON-файл складываются приложения, сценарии, настройки и ваши темы. Перед импортом текущая конфигурация сохраняется автоматически в <code>backups\</code>.</p>
+      </section>
+
+      <section class="doc-section" id="faq">
+        <h2>15. Вопросы</h2>
+        <div class="faq">
+          <details open>
+            <summary>Slotar платный?</summary>
+            <div class="faq__body"><p>Нет. Программа бесплатна и распространяется под лицензией MIT; исходный код открыт на GitHub.</p></div>
+          </details>
+          <details>
+            <summary>На каких Windows работает?</summary>
+            <div class="faq__body"><p>Windows 10 и 11. Установщик 64-битный, размер 52,8 МБ.</p></div>
+          </details>
+          <details>
+            <summary>Есть ли английский язык?</summary>
+            <div class="faq__body"><p>Да. «Настройки» → «Язык интерфейса» → русский или английский. Язык применяется после перезапуска Slotar.</p></div>
+          </details>
+          <details>
+            <summary>Куда отправлять идеи и ошибки?</summary>
+            <div class="faq__body"><p>В <a href="https://discord.com/invite/CGJx5MYj6w" rel="noopener">Discord-сообщество Slotar</a>. Для ошибок приложите архив из «Настройки» → «Диагностика» → «Собрать лог».</p></div>
+          </details>
+          <details>
+            <summary>Сохранятся ли настройки при удалении?</summary>
+            <div class="faq__body"><p>Да: настройки и темы лежат в <code>%APPDATA%\Slotar</code> и при удалении программы не удаляются.</p></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img class="brand-mark" src="assets/app-64.png" width="28" height="28" alt="">
+          <span class="brand-name">SLOTAR</span>
+        </a>
+        <p>Пульт управления программами для Windows 10 и 11. Бесплатно, открытый исходный код, лицензия MIT.</p>
+        <div class="tags" style="margin-top:0">
+          <span class="tag">Версия 2.7.3</span>
+          <span class="tag">Windows 10 / 11</span>
+          <span class="tag">52,8 МБ</span>
+        </div>
+      </div>
+      <div>
+        <p class="footer-h">Сайт</p>
+        <ul class="footer-list">
+          <li><a href="index.html">Обзор</a></li>
+          <li><a href="features.html">Возможности</a></li>
+          <li><a href="docs.html">Руководство</a></li>
+          <li><a href="download.html">Установка</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-h">Приложение</p>
+        <ul class="footer-list">
+          <li><a href="https://github.com/kaampoff/Slotar/releases/latest/download/SlotarSetup.exe" rel="noopener">Скачать SlotarSetup.exe</a></li>
+          <li><a href="https://github.com/kaampoff/Slotar/releases/latest" rel="noopener">Релизы на GitHub</a></li>
+          <li><a href="docs.html#updates" >Обновления</a></li>
+          <li><a href="docs.html#updates">Резервная копия</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-h">Связь</p>
+        <ul class="footer-list">
+          <li><a href="https://discord.com/invite/CGJx5MYj6w" rel="noopener">Discord-сообщество</a></li>
+          <li><a href="https://github.com/kaampoff/Slotar" rel="noopener">Исходный код</a></li>
+          <li><a href="https://github.com/slotarapp" rel="noopener">Организация slotarapp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Slotar · kaampoff · MIT License</span>
+      <span>Данные на сайте сверены с README и релизом v2.7.3</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="theme-dialog" id="themeDialog" aria-labelledby="themeTitle">
+  <div class="theme-dialog__head">
+    <div>
+      <h2 id="themeTitle">Оформление сайта</h2>
+      <p class="sub">Чёрный фон по умолчанию, белый — по выбору. Выбор запоминается в браузере.</p>
+    </div>
+    <button class="icon-btn" type="button" data-theme-close aria-label="Закрыть">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </div>
+  <div class="theme-dialog__body">
+    <div class="theme-group">
+      <div class="theme-group__head">
+        <span class="field-label">Фон</span>
+        <div class="segmented" role="group" aria-label="Фон сайта">
+          <button type="button" data-mode="dark" aria-pressed="true">Чёрный</button>
+          <button type="button" data-mode="light" aria-pressed="false">Белый</button>
+        </div>
+      </div>
+    </div>
+    <div class="theme-group">
+      <div class="theme-group__head">
+        <span class="field-label">Оттенок · 30 вариантов</span>
+        <span class="mono muted" id="accentName">Графит</span>
+      </div>
+      <div class="swatch-grid" id="swatchGrid" role="group" aria-label="Оттенки акцента"></div>
+    </div>
+  </div>
+  <div class="theme-dialog__foot">
+    <p>Акцент хранится в браузере и не меняет саму программу Slotar: её темы настраиваются в разделе «Кастомизация».</p>
+    <button class="btn" type="button" data-theme-reset>Сбросить</button>
+  </div>
+</dialog>
+<script src="assets/site.js"></script>
