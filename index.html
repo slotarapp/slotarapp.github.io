@@ -394,13 +394,33 @@
   </div>
   <div class="secret-dialog__body" id="secretFinal" hidden>
     <p class="kicker">Этап 3 · финал</p>
-    <h3 class="secret-stage-title">STAGE 03 COMPLETE</h3>
-    <p>Вы прошли 3 этап. Все загадки Slotar разгаданы.</p>
+    <h3 class="secret-stage-title">ТЫ ПОБЕДИЛ</h3>
+    <p>Все загадки Slotar разгаданы.</p>
     <p>В панели <strong>«Оформление»</strong> разблокирован финальный оттенок <strong>Орбита</strong>.</p>
     <p>Финальный код: <strong class="mono">SLOTAR-27-3</strong></p>
+    <p class="secret-victory-note mono">Через 66,6 секунд появится ещё одно окно.</p>
     <div class="secret-actions">
       <button class="btn btn-primary" type="button" data-secret-theme="orbit">Включить оттенок «Орбита»</button>
       <button class="btn" type="button" data-secret-close>Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="secret-dialog victory-again-dialog" id="victoryAgainDialog" aria-labelledby="victoryAgainTitle">
+  <div class="secret-dialog__head">
+    <div>
+      <p class="kicker">slotar://not-final</p>
+      <h2 id="victoryAgainTitle">Ты победил не до конца.</h2>
+    </div>
+    <button class="icon-btn" type="button" data-victory-close aria-label="Закрыть">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </div>
+  <div class="secret-dialog__body">
+    <h3 class="secret-stage-title">ТЫ ПОБЕДИЛ НЕ ДО КОНЦА.</h3>
+    <p>Это ещё не финал. Продолжение следует…</p>
+    <div class="secret-actions">
+      <button class="btn btn-primary" type="button" data-victory-close>Ладно, жду продолжение</button>
     </div>
   </div>
 </dialog>

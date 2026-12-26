@@ -152,6 +152,30 @@
       themes: ['19']
     };
     var secretClicks = 0;
+    var victoryAgainDialog = document.getElementById('victoryAgainDialog');
+    var victoryCloseButtons = victoryAgainDialog ? Array.prototype.slice.call(victoryAgainDialog.querySelectorAll('[data-victory-close]')) : [];
+    var victoryTimer = null;
+    var victoryAgainShown = false;
+
+    function openVictoryAgain() {
+      if (!victoryAgainDialog) return;
+      if (typeof victoryAgainDialog.showModal === 'function') {
+        if (!victoryAgainDialog.open) victoryAgainDialog.showModal();
+      } else {
+        victoryAgainDialog.setAttribute('open', '');
+      }
+      var focusBtn = victoryAgainDialog.querySelector('[data-victory-close]');
+      if (focusBtn) window.setTimeout(function () { focusBtn.focus(); }, 50);
+    }
+
+    function startVictoryTimer() {
+      if (victoryAgainShown || victoryTimer) return;
+      victoryTimer = window.setTimeout(function () {
+        victoryTimer = null;
+        victoryAgainShown = true;
+        openVictoryAgain();
+      }, 66600);
+    }
 
     function saveSecretStage(stage) {
       var next = Math.max(getSecretStage(), stage);
@@ -220,6 +244,7 @@
       secretDialog.classList.add('is-success');
       buildSwatches();
       render();
+      startVictoryTimer();
     }
 
     function openSecretDialog() {
@@ -350,6 +375,23 @@
       var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
       if (!inside) closeSecretDialog();
     });
+    if (victoryAgainDialog) {
+      victoryCloseButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (typeof victoryAgainDialog.close === 'function') victoryAgainDialog.close();
+          else victoryAgainDialog.removeAttribute('open');
+        });
+      });
+      victoryAgainDialog.addEventListener('click', function (e) {
+        if (e.target !== victoryAgainDialog) return;
+        var r = victoryAgainDialog.getBoundingClientRect();
+        var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) {
+          if (typeof victoryAgainDialog.close === 'function') victoryAgainDialog.close();
+          else victoryAgainDialog.removeAttribute('open');
+        }
+      });
+    }
     Array.prototype.forEach.call(document.querySelectorAll('.brand-ver'), function (el) {
       el.addEventListener('click', function (e) {
         e.preventDefault();
