@@ -7,15 +7,19 @@
 
   var SECRET_PROGRESS_KEY = 'slotar-stargate-progress';
 
-  function isSecretUnlocked() {
+  function getSecretStage() {
     try {
       var raw = localStorage.getItem(SECRET_PROGRESS_KEY);
-      if (!raw) return false;
+      if (!raw) return 0;
       var progress = JSON.parse(raw);
-      return !!(progress && Number(progress.stage) >= 2);
+      return progress ? Number(progress.stage) || 0 : 0;
     } catch (e) {
-      return false;
+      return 0;
     }
+  }
+
+  function isSecretUnlocked() {
+    return getSecretStage() >= 2;
   }
 
   var prefs = T.load();
@@ -58,7 +62,9 @@
   function buildSwatches() {
     if (!grid) return;
     grid.innerHTML = '';
-    var visible = ACCENTS.filter(function (a) { return !a.secret || isSecretUnlocked(); });
+    var visible = ACCENTS.filter(function (a) {
+      return !a.secret || getSecretStage() >= (Number(a.secretStage) || 2);
+    });
     visible.forEach(function (a, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -121,49 +127,56 @@
   if (secretDialog) {
     var secretGate = document.getElementById('secretGate');
     var secretStage2 = document.getElementById('secretStage2');
+    var secretStage3 = document.getElementById('secretStage3');
+    var secretFinal = document.getElementById('secretFinal');
     var secretInput = document.getElementById('secretCode');
     var secretSubmit = document.getElementById('secretSubmit');
     var secretStatus = document.getElementById('secretStatus');
+    var secretStage3Code = document.getElementById('secretStage3Code');
+    var secretStage3Submit = document.getElementById('secretStage3Submit');
+    var secretStage3Status = document.getElementById('secretStage3Status');
+    var riddleSubmit = document.getElementById('riddleSubmit');
+    var riddleStatus = document.getElementById('riddleStatus');
+    var riddleInputs = Array.prototype.slice.call(secretDialog.querySelectorAll('.riddle-input'));
     var secretTitle = document.getElementById('secretDialogTitle');
     var secretSub = document.getElementById('secretDialogSub');
     var secretKicker = document.getElementById('secretDialogKicker');
     var secretCloseButtons = Array.prototype.slice.call(secretDialog.querySelectorAll('[data-secret-close]'));
-    var secretThemeButton = secretDialog.querySelector('[data-secret-theme]');
+    var secretThemeButtons = Array.prototype.slice.call(secretDialog.querySelectorAll('[data-secret-theme]'));
     var SECRET_CODE = 'S2-KAAMP-18';
+    var STAGE3_CODE = 'S3-ORBIT-27';
+    var RIDDLE_ANSWERS = {
+      tile: ['плитка', 'плитки', 'tile', 'tiles'],
+      soundpad: ['саундпад', 'soundpad'],
+      slx: ['slx', 'слх', 'slх'],
+      themes: ['19']
+    };
     var secretClicks = 0;
 
-    function saveSecretUnlocked() {
+    function saveSecretStage(stage) {
+      var next = Math.max(getSecretStage(), stage);
       try {
-        localStorage.setItem(SECRET_PROGRESS_KEY, JSON.stringify({ stage: 2, unlocked: true }));
+        localStorage.setItem(SECRET_PROGRESS_KEY, JSON.stringify({ stage: next, unlocked: true }));
       } catch (e) {}
-    }
-
-    function showStage2() {
-      if (secretGate) secretGate.hidden = true;
-      if (secretStage2) secretStage2.hidden = false;
-      if (secretTitle) secretTitle.textContent = 'Секретный канал';
-      if (secretSub) secretSub.textContent = 'Доступ подтверждён.';
-      if (secretKicker) secretKicker.textContent = 'slotar://stage-02';
-      secretDialog.classList.add('is-success');
       buildSwatches();
       render();
     }
 
-    function openSecretDialog() {
-      if (typeof secretDialog.showModal === 'function') {
-        if (!secretDialog.open) secretDialog.showModal();
-      } else {
-        secretDialog.setAttribute('open', '');
-      }
-      if (isSecretUnlocked()) {
-        showStage2();
-        return;
-      }
-      if (secretGate) secretGate.hidden = false;
-      if (secretStage2) secretStage2.hidden = true;
+    function showSecretPanel(panel) {
+      [secretGate, secretStage2, secretStage3, secretFinal].forEach(function (el) {
+        if (el) el.hidden = el !== panel;
+      });
+    }
+
+    function setSecretHeader(kicker, sub) {
       if (secretTitle) secretTitle.textContent = 'Секретный канал';
-      if (secretSub) secretSub.textContent = 'Введите код перехода с первого этапа.';
-      if (secretKicker) secretKicker.textContent = 'slotar://classified';
+      if (secretSub) secretSub.textContent = sub;
+      if (secretKicker) secretKicker.textContent = kicker;
+    }
+
+    function showGate() {
+      showSecretPanel(secretGate);
+      setSecretHeader('slotar://classified', 'Введите код перехода с первого этапа.');
       secretDialog.classList.remove('is-success');
       if (secretStatus) {
         secretStatus.textContent = '';
@@ -175,6 +188,52 @@
       }
     }
 
+    function showStage2() {
+      showSecretPanel(secretStage2);
+      setSecretHeader('slotar://stage-02', 'Доступ подтверждён.');
+      secretDialog.classList.add('is-success');
+      if (secretStage3Code) secretStage3Code.value = '';
+      if (secretStage3Status) {
+        secretStage3Status.textContent = '';
+        secretStage3Status.className = 'secret-status mono';
+      }
+      buildSwatches();
+      render();
+    }
+
+    function showStage3() {
+      showSecretPanel(secretStage3);
+      setSecretHeader('slotar://stage-03', 'Загадки Slotar.');
+      secretDialog.classList.add('is-success');
+      if (riddleStatus) {
+        riddleStatus.textContent = '';
+        riddleStatus.className = 'secret-status mono';
+      }
+      buildSwatches();
+      render();
+      if (riddleInputs.length) window.setTimeout(function () { riddleInputs[0].focus(); }, 50);
+    }
+
+    function showFinal() {
+      showSecretPanel(secretFinal);
+      setSecretHeader('slotar://stage-03', 'Этап 3 пройден.');
+      secretDialog.classList.add('is-success');
+      buildSwatches();
+      render();
+    }
+
+    function openSecretDialog() {
+      if (typeof secretDialog.showModal === 'function') {
+        if (!secretDialog.open) secretDialog.showModal();
+      } else {
+        secretDialog.setAttribute('open', '');
+      }
+      var stage = getSecretStage();
+      if (stage >= 3) { showFinal(); return; }
+      if (stage >= 2) { showStage2(); return; }
+      showGate();
+    }
+
     function closeSecretDialog() {
       if (typeof secretDialog.close === 'function') secretDialog.close();
       else secretDialog.removeAttribute('open');
@@ -184,7 +243,7 @@
       if (!secretInput) return;
       var value = secretInput.value.trim().toUpperCase();
       if (value === SECRET_CODE) {
-        saveSecretUnlocked();
+        saveSecretStage(2);
         showStage2();
         return;
       }
@@ -200,6 +259,55 @@
       }
     }
 
+    function checkStage3Code() {
+      if (!secretStage3Code) return;
+      var value = secretStage3Code.value.trim().toUpperCase();
+      if (value === STAGE3_CODE) {
+        secretStage3Code.value = '';
+        showStage3();
+        return;
+      }
+      if (secretStage3Status) {
+        secretStage3Status.textContent = value ? 'неверный следующий код' : 'введите следующий код';
+        secretStage3Status.className = 'secret-status mono';
+        void secretStage3Status.offsetWidth;
+        secretStage3Status.classList.add('is-error');
+      }
+      secretStage3Code.focus();
+      secretStage3Code.select();
+    }
+
+    function normalizeRiddleAnswer(value) {
+      return String(value || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]/g, '');
+    }
+
+    function checkRiddles() {
+      var correct = 0;
+      var filled = 0;
+      riddleInputs.forEach(function (input) {
+        var answer = normalizeRiddleAnswer(input.value);
+        if (answer) filled += 1;
+        var variants = RIDDLE_ANSWERS[input.getAttribute('data-riddle')] || [];
+        var ok = !!answer && variants.indexOf(answer) !== -1;
+        input.classList.toggle('is-correct', ok);
+        input.classList.toggle('is-wrong', !!answer && !ok);
+        if (ok) correct += 1;
+      });
+      if (correct === riddleInputs.length) {
+        saveSecretStage(3);
+        showFinal();
+        return;
+      }
+      if (riddleStatus) {
+        riddleStatus.textContent = filled < riddleInputs.length
+          ? 'заполни все ответы · верно ' + correct + ' из ' + riddleInputs.length
+          : 'верно ' + correct + ' из ' + riddleInputs.length + ' · проверь ответы';
+        riddleStatus.className = 'secret-status mono';
+        void riddleStatus.offsetWidth;
+        riddleStatus.classList.add('is-error');
+      }
+    }
+
     if (secretSubmit) secretSubmit.addEventListener('click', checkSecretCode);
     if (secretInput) {
       secretInput.addEventListener('keydown', function (e) {
@@ -209,15 +317,33 @@
         }
       });
     }
+    if (secretStage3Submit) secretStage3Submit.addEventListener('click', checkStage3Code);
+    if (secretStage3Code) {
+      secretStage3Code.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkStage3Code();
+        }
+      });
+    }
+    if (riddleSubmit) riddleSubmit.addEventListener('click', checkRiddles);
+    riddleInputs.forEach(function (input) {
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkRiddles();
+        }
+      });
+    });
     secretCloseButtons.forEach(function (btn) {
       btn.addEventListener('click', closeSecretDialog);
     });
-    if (secretThemeButton) {
-      secretThemeButton.addEventListener('click', function () {
-        update({ accent: 'protocol' });
+    secretThemeButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        update({ accent: btn.getAttribute('data-secret-theme') || 'protocol' });
         closeSecretDialog();
       });
-    }
+    });
     secretDialog.addEventListener('click', function (e) {
       if (e.target !== secretDialog) return;
       var r = secretDialog.getBoundingClientRect();

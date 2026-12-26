@@ -32,7 +32,8 @@
     { id: 'ice',        name: 'Лёд',             a: '#7dd3fc', b: '#bae6fd' },
     { id: 'neon',       name: 'Неон',            a: '#00d9ff', b: '#00a8e8' },
     { id: 'cherry',     name: 'Вишня',           a: '#9f1239', b: '#e11d48' },
-    { id: 'protocol',   name: 'Протокол',        a: '#ff4d6d', b: '#38bdf8', secret: true }
+    { id: 'protocol',   name: 'Протокол',        a: '#ff4d6d', b: '#38bdf8', secret: true, secretStage: 2 },
+    { id: 'orbit',      name: 'Орбита',          a: '#facc15', b: '#a855f7', secret: true, secretStage: 3 }
   ];
 
   var DARK_BG = '#0b0c0e';

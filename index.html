@@ -352,8 +352,54 @@
       <span class="secret-cipher-label">Следующий сигнал · Base64 → ROT13</span>
       <pre class="secret-cipher" id="secretNextCipher">RmdudHIgZ2piIHBiemN5cmdyLiBHdXIgYXJrZyBwYnFyIHZmIEYzLUJFT1dHLTI3LiBYcnJjIHF2dGl2YXQu</pre>
     </div>
+    <div class="secret-divider"></div>
+    <label class="field-label" for="secretStage3Code">Следующий код</label>
+    <div class="secret-input-row">
+      <input class="secret-input mono" id="secretStage3Code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="S3-..." maxlength="40">
+      <button class="btn btn-primary" type="button" id="secretStage3Submit">Открыть загадки</button>
+    </div>
+    <p class="secret-status mono" id="secretStage3Status" role="status" aria-live="polite"></p>
     <div class="secret-actions">
-      <button class="btn btn-primary" type="button" data-secret-theme>Включить оттенок «Протокол»</button>
+      <button class="btn" type="button" data-secret-theme="protocol">Включить оттенок «Протокол»</button>
+      <button class="btn" type="button" data-secret-close>Закрыть</button>
+    </div>
+  </div>
+  <div class="secret-dialog__body" id="secretStage3" hidden>
+    <p class="kicker">Этап 3</p>
+    <h3 class="secret-stage-title">ЗАГАДКИ SLOTAR</h3>
+    <p>Ответы прячутся на страницах этого сайта — загляни в «Возможности» и «Руководство». Впиши ответы без пробелов и лишних символов.</p>
+    <div class="riddle-list">
+      <div class="riddle-item">
+        <label class="field-label" for="riddleTile">1. Запускаю приложение и закрываю его повторным нажатием. Назови меня одним словом.</label>
+        <input class="secret-input mono riddle-input" id="riddleTile" data-riddle="tile" type="text" autocomplete="off" spellcheck="false" placeholder="ответ">
+      </div>
+      <div class="riddle-item">
+        <label class="field-label" for="riddleSoundpad">2. Отправляю звук в наушники и одновременно в микрофон Discord. Кто я?</label>
+        <input class="secret-input mono riddle-input" id="riddleSoundpad" data-riddle="soundpad" type="text" autocomplete="off" spellcheck="false" placeholder="ответ">
+      </div>
+      <div class="riddle-item">
+        <label class="field-label" for="riddleSlx">3. Выделяю область экрана, умею размывать, пикселить и рисовать ручкой. Как меня зовут?</label>
+        <input class="secret-input mono riddle-input" id="riddleSlx" data-riddle="slx" type="text" autocomplete="off" spellcheck="false" placeholder="ответ">
+      </div>
+      <div class="riddle-item">
+        <label class="field-label" for="riddleThemes">4. Сколько встроенных тем у Slotar 2.7.3? Введи число.</label>
+        <input class="secret-input mono riddle-input" id="riddleThemes" data-riddle="themes" type="text" autocomplete="off" inputmode="numeric" spellcheck="false" placeholder="ответ">
+      </div>
+    </div>
+    <p class="secret-status mono" id="riddleStatus" role="status" aria-live="polite"></p>
+    <div class="secret-actions">
+      <button class="btn btn-primary" type="button" id="riddleSubmit">Проверить ответы</button>
+      <button class="btn" type="button" data-secret-close>Закрыть</button>
+    </div>
+  </div>
+  <div class="secret-dialog__body" id="secretFinal" hidden>
+    <p class="kicker">Этап 3 · финал</p>
+    <h3 class="secret-stage-title">STAGE 03 COMPLETE</h3>
+    <p>Вы прошли 3 этап. Все загадки Slotar разгаданы.</p>
+    <p>В панели <strong>«Оформление»</strong> разблокирован финальный оттенок <strong>Орбита</strong>.</p>
+    <p>Финальный код: <strong class="mono">SLOTAR-27-3</strong></p>
+    <div class="secret-actions">
+      <button class="btn btn-primary" type="button" data-secret-theme="orbit">Включить оттенок «Орбита»</button>
       <button class="btn" type="button" data-secret-close>Закрыть</button>
     </div>
   </div>

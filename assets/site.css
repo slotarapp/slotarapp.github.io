@@ -528,6 +528,19 @@ kbd {
   overflow-wrap: anywhere;
 }
 .secret-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.secret-divider { height: 1px; background: var(--border); margin: 4px 0; }
+.secret-dialog__body .riddle-item .field-label {
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+.riddle-list { display: grid; gap: var(--s2); }
+.riddle-input { width: 100%; min-width: 0; min-height: 42px; font-size: 14px; letter-spacing: 0.02em; text-transform: none; }
+.secret-input.is-correct { border-color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent-text); }
+.secret-input.is-wrong { border-color: #ff8a8a; box-shadow: inset 0 0 0 1px #ff8a8a; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
