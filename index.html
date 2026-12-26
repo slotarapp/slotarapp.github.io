@@ -322,4 +322,40 @@
     <button class="btn" type="button" data-theme-reset>Сбросить</button>
   </div>
 </dialog>
+
+<dialog class="secret-dialog" id="secretDialog" aria-labelledby="secretDialogTitle">
+  <div class="secret-dialog__head">
+    <div>
+      <p class="kicker" id="secretDialogKicker">slotar://classified</p>
+      <h2 id="secretDialogTitle">Секретный канал</h2>
+      <p class="sub" id="secretDialogSub">Введите код перехода с первого этапа.</p>
+    </div>
+    <button class="icon-btn" type="button" data-secret-close aria-label="Закрыть">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </div>
+  <div class="secret-dialog__body" id="secretGate">
+    <p class="secret-hint">Код перехода зашифрован на первом сайте. Если он уже расшифрован — введите его сюда.</p>
+    <label class="field-label" for="secretCode">Код перехода</label>
+    <div class="secret-input-row">
+      <input class="secret-input mono" id="secretCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="S2-..." maxlength="40">
+      <button class="btn btn-primary" type="button" id="secretSubmit">Проверить</button>
+    </div>
+    <p class="secret-status mono" id="secretStatus" role="status" aria-live="polite"></p>
+  </div>
+  <div class="secret-dialog__body" id="secretStage2" hidden>
+    <p class="kicker">Этап 2</p>
+    <h3 class="secret-stage-title">STAGE 02 COMPLETE</h3>
+    <p>Вы прошли 2 этап. Ищите дальше.</p>
+    <p>В панели <strong>«Оформление»</strong> разблокирован скрытый оттенок <strong>Протокол</strong>.</p>
+    <div>
+      <span class="secret-cipher-label">Следующий сигнал · Base64 → ROT13</span>
+      <pre class="secret-cipher" id="secretNextCipher">RmdudHIgZ2piIHBiemN5cmdyLiBHdXIgYXJrZyBwYnFyIHZmIEYzLUJFT1dHLTI3LiBYcnJjIHF2dGl2YXQu</pre>
+    </div>
+    <div class="secret-actions">
+      <button class="btn btn-primary" type="button" data-secret-theme>Включить оттенок «Протокол»</button>
+      <button class="btn" type="button" data-secret-close>Закрыть</button>
+    </div>
+  </div>
+</dialog>
 <script src="assets/site.js"></script>

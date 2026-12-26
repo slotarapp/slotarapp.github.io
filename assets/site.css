@@ -103,7 +103,7 @@ p:last-child { margin-bottom: 0; }
 }
 .brand-mark { border-radius: var(--r-md); border: 1px solid var(--border); }
 .brand-name { font-weight: 700; font-size: 16px; letter-spacing: 0.06em; }
-.brand-ver { color: var(--muted); }
+.brand-ver { color: var(--muted); cursor: pointer; user-select: none; }
 .main-nav { display: flex; align-items: center; gap: var(--s3); margin-left: auto; }
 .main-nav a {
   color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
@@ -438,6 +438,96 @@ kbd {
   padding: var(--s2) var(--s3) var(--s3); border-top: 1px solid var(--border);
 }
 .theme-dialog__foot p { margin: 0; color: var(--muted); font-size: 13px; max-width: 52ch; }
+
+/* ---------- Secret stage dialog ---------- */
+.secret-dialog {
+  width: min(680px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  overflow: auto;
+}
+.secret-dialog::backdrop { background: var(--scrim); }
+.secret-dialog[open] { animation: secretPop 220ms ease both; }
+@keyframes secretPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.secret-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s2);
+  padding: var(--s3) var(--s3) var(--s2);
+  border-bottom: 1px solid var(--border);
+}
+.secret-dialog__head h2 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+.secret-dialog__head .sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.secret-dialog__body { padding: var(--s3); display: grid; gap: var(--s2); }
+.secret-dialog__body[hidden] { display: none; }
+.secret-hint { margin: 0; color: var(--muted); font-size: 14px; max-width: 60ch; }
+.secret-input-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.secret-input {
+  flex: 1;
+  min-width: 220px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.secret-input::placeholder { color: var(--muted); opacity: 0.65; letter-spacing: 0.04em; }
+.secret-input:focus { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.secret-status { margin: 0; min-height: 20px; color: var(--muted); font-size: 12px; }
+.secret-status.is-error { color: #ff8a8a; animation: secretShake 260ms ease both; }
+.secret-status.is-ok { color: var(--accent-text); }
+@keyframes secretShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.secret-stage-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--accent-text);
+}
+.secret-dialog__body p { margin: 0; color: var(--muted); }
+.secret-dialog__body p strong { color: var(--text); font-weight: 600; }
+.secret-cipher-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.secret-cipher {
+  margin: 0;
+  padding: var(--s2);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent-text);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.secret-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {

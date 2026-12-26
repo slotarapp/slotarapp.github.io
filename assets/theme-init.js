@@ -31,7 +31,8 @@
     { id: 'steel',      name: 'Сталь',           a: '#64748b', b: '#94a3b8' },
     { id: 'ice',        name: 'Лёд',             a: '#7dd3fc', b: '#bae6fd' },
     { id: 'neon',       name: 'Неон',            a: '#00d9ff', b: '#00a8e8' },
-    { id: 'cherry',     name: 'Вишня',           a: '#9f1239', b: '#e11d48' }
+    { id: 'cherry',     name: 'Вишня',           a: '#9f1239', b: '#e11d48' },
+    { id: 'protocol',   name: 'Протокол',        a: '#ff4d6d', b: '#38bdf8', secret: true }
   ];
 
   var DARK_BG = '#0b0c0e';
