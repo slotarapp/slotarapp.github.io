@@ -153,36 +153,10 @@
     };
     var secretClicks = 0;
     var victoryAgainDialog = document.getElementById('victoryAgainDialog');
-    var victoryTimerDisplay = document.getElementById('victoryTimerDisplay');
     var victoryCloseButtons = victoryAgainDialog ? Array.prototype.slice.call(victoryAgainDialog.querySelectorAll('[data-victory-close]')) : [];
-    var VICTORY_DELAY = 66600;
+    var VICTORY_DELAY = 6660;
     var victoryTimer = null;
-    var victoryCountdown = null;
-    var victoryDeadline = 0;
     var victoryAgainShown = false;
-
-    function formatVictoryTime(ms) {
-      var total = Math.max(0, Math.ceil(ms / 1000));
-      var minutes = Math.floor(total / 60);
-      var seconds = total % 60;
-      return (minutes < 10 ? '0' : '') + minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
-    }
-
-    function renderVictoryTimer() {
-      if (!victoryTimerDisplay) return;
-      if (!victoryDeadline) {
-        victoryTimerDisplay.textContent = victoryAgainShown ? '00:00' : '--:--';
-        return;
-      }
-      victoryTimerDisplay.textContent = formatVictoryTime(victoryDeadline - Date.now());
-    }
-
-    function stopVictoryCountdown() {
-      if (victoryCountdown) {
-        window.clearInterval(victoryCountdown);
-        victoryCountdown = null;
-      }
-    }
 
     function openVictoryAgain() {
       if (!victoryAgainDialog) return;
@@ -196,23 +170,10 @@
     }
 
     function startVictoryTimer() {
-      if (victoryAgainShown) {
-        if (victoryTimerDisplay) victoryTimerDisplay.textContent = '00:00';
-        return;
-      }
-      if (victoryTimer) {
-        renderVictoryTimer();
-        return;
-      }
-      victoryDeadline = Date.now() + VICTORY_DELAY;
-      renderVictoryTimer();
-      victoryCountdown = window.setInterval(renderVictoryTimer, 250);
+      if (victoryAgainShown || victoryTimer) return;
       victoryTimer = window.setTimeout(function () {
         victoryTimer = null;
         victoryAgainShown = true;
-        victoryDeadline = 0;
-        stopVictoryCountdown();
-        if (victoryTimerDisplay) victoryTimerDisplay.textContent = '00:00';
         openVictoryAgain();
       }, VICTORY_DELAY);
     }
