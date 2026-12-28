@@ -409,3 +409,158 @@
   buildSwatches();
   render();
 })();
+
+/* Автообновление версии, даты релиза и размера установщика с GitHub Releases. */
+(function () {
+  var RELEASES_LATEST_API = 'https://api.github.com/repos/kaampoff/Slotar/releases/latest';
+  var FALLBACK_DOWNLOAD_URL = 'https://github.com/kaampoff/Slotar/releases/latest/download/SlotarSetup.exe';
+  var CACHE_KEY = 'slotar-latest-release-v1';
+  var CACHE_TTL_MS = 12 * 60 * 1000;
+
+  function normalizeVersion(tag) {
+    return String(tag || '').trim().replace(/^v/i, '');
+  }
+
+  function formatSizeMb(bytes) {
+    var value = Number(bytes);
+    if (!isFinite(value) || value <= 0) return '';
+    return (value / (1024 * 1024)).toFixed(1).replace('.', ',') + ' МБ';
+  }
+
+  function formatSizeBytes(bytes) {
+    var value = Number(bytes);
+    if (!isFinite(value) || value <= 0) return '';
+    return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  function formatDateRu(iso) {
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) return '';
+    try {
+      return new Intl.DateTimeFormat('ru-RU', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }).format(date).replace(/\s*г\.?\s*$/, '').trim();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function pickInstallerAsset(release) {
+    var assets = release && Array.isArray(release.assets) ? release.assets : [];
+    var i;
+    for (i = 0; i < assets.length; i += 1) {
+      if (String(assets[i] && assets[i].name || '').toLowerCase() === 'slotarsetup.exe') return assets[i];
+    }
+    for (i = 0; i < assets.length; i += 1) {
+      if (/\.exe$/i.test(String(assets[i] && assets[i].name || ''))) return assets[i];
+    }
+    return null;
+  }
+
+  function escapeRegExp(text) {
+    return String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function setTextAll(selector, text) {
+    if (!text) return;
+    Array.prototype.forEach.call(document.querySelectorAll(selector), function (el) {
+      if (el.textContent !== text) el.textContent = text;
+    });
+  }
+
+  function replaceReleaseMetadata(version, sizeText) {
+    if (!version) return;
+    function update(text) {
+      var next = String(text || '').replace(/\b\d+\.\d+\.\d+\b/g, version);
+      if (sizeText) next = next.replace(/\b\d+,\d+\s*МБ\b/g, sizeText);
+      return next;
+    }
+    if (document.title) document.title = update(document.title);
+    Array.prototype.forEach.call(document.querySelectorAll(
+      'meta[name="description"], meta[property="og:title"], meta[property="og:description"]'
+    ), function (meta) {
+      meta.setAttribute('content', update(meta.getAttribute('content') || ''));
+    });
+  }
+
+  function applyRelease(release) {
+    if (!release || !release.tag_name) return;
+    var version = normalizeVersion(release.tag_name);
+    var asset = pickInstallerAsset(release);
+    var sizeText = asset ? formatSizeMb(asset.size) : '';
+    var sizeBytesText = asset ? formatSizeBytes(asset.size) : '';
+    var dateText = formatDateRu(release.published_at);
+    var assetUrl = asset && asset.browser_download_url ? String(asset.browser_download_url) : '';
+    var downloadUrl = /^https:\/\/github\.com\//i.test(assetUrl) ? assetUrl : FALLBACK_DOWNLOAD_URL;
+
+    setTextAll('[data-slotar-version]', version);
+    setTextAll('[data-slotar-size]', sizeText);
+    setTextAll('[data-slotar-date]', dateText);
+    setTextAll('[data-slotar-size-bytes]', sizeBytesText);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-slotar-download]'), function (link) {
+      link.setAttribute('href', downloadUrl);
+    });
+    replaceReleaseMetadata(version, sizeText);
+  }
+
+  function readCache() {
+    try {
+      var raw = window.sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var cached = JSON.parse(raw);
+      if (!cached || !cached.data) return null;
+      if (Date.now() - Number(cached.savedAt || 0) > CACHE_TTL_MS) {
+        window.sessionStorage.removeItem(CACHE_KEY);
+        return null;
+      }
+      return cached.data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeCache(data) {
+    try {
+      window.sessionStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data: data }));
+    } catch (e) {}
+  }
+
+  function loadRelease() {
+    var cached = readCache();
+    if (cached) {
+      applyRelease(cached);
+      return;
+    }
+    if (typeof window.fetch !== 'function') return;
+    window.fetch(RELEASES_LATEST_API, {
+      headers: { Accept: 'application/vnd.github+json' },
+      cache: 'no-store'
+    }).then(function (response) {
+      if (!response.ok) throw new Error('GitHub API ' + response.status);
+      return response.json();
+    }).then(function (data) {
+      var asset = pickInstallerAsset(data);
+      var slim = {
+        tag_name: data.tag_name,
+        published_at: data.published_at,
+        assets: asset ? [{
+          name: asset.name,
+          size: asset.size,
+          browser_download_url: asset.browser_download_url
+        }] : []
+      };
+      writeCache(slim);
+      applyRelease(slim);
+    }).catch(function () {
+      /* Оставляем fallback-значения из HTML. */
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadRelease);
+  } else {
+    loadRelease();
+  }
+})();
